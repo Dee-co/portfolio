@@ -1,17 +1,18 @@
 // Single source of truth for the whole site. Edit content here only.
 
+export type StoreLink = {
+  label: string;
+  url: string;
+  kind: "playstore" | "appstore" | "web";
+};
+
 export const profile = {
   name: "Deepak Malakar",
   firstName: "Deepak",
   initials: "DM",
   title: "Software Developer",
+  subtitle: "React Native · TypeScript · React.js · Real-time Systems",
   company: "Delibo",
-  roles: [
-    "React Native Developer",
-    "Frontend Engineer",
-    "TypeScript Developer",
-    "Real-time Systems Builder",
-  ],
   location: "Chennai, Tamil Nadu, India",
   email: "dmalakar03@gmail.com",
   phone: "+91-9399909989",
@@ -20,37 +21,51 @@ export const profile = {
   siteUrl: "https://deepakmalakar.vercel.app",
   resumeUrl: "/Deepak_Malakar_Resume.pdf",
   summary:
-    "React Native developer with 4+ years of experience building cross-platform mobile and web apps. I ship Android and iOS apps to the Play Store and App Store, build real-time systems with Socket.io and MQTT, and integrate payments end to end.",
+    "React Native developer with 4+ years of experience building cross-platform mobile and web applications with React Native, React.js, and Vue.js. Shipped Android and iOS apps to Google Play Store and Apple App Store with push notification workflows, WebSocket (Socket.io) and MQTT real-time systems, Electron thermal printing agents, and Razorpay UPI payments.",
   intro:
-    "I turn ideas into reliable, scalable products. Over four years I have shipped native mobile apps, WhatsApp-driven commerce platforms and device-connected systems, and I care about the details that make them feel fast and dependable.",
+    "Over four years I have shipped production mobile apps, WhatsApp-driven commerce portals, and device-connected systems—focused on type-safe flows, resilient real-time connections, and clean execution.",
+  storeLinks: [
+    {
+      name: "Delibo",
+      platform: "Apple App Store",
+      url: "https://apps.apple.com/in/app/delibo/id6756701737",
+      kind: "appstore" as const,
+    },
+    {
+      name: "Wize Underbelly",
+      platform: "Google Play Store",
+      url: "https://play.google.com/store/apps/details?id=com.pradeeptech.underbelly&hl=en_IN",
+      kind: "playstore" as const,
+    },
+  ],
 };
 
 export const stats = [
   { value: "4+", label: "Years of experience" },
   { value: "3", label: "Core products shipped at Delibo" },
-  { value: "3", label: "Portals in the Wize platform" },
+  { value: "2", label: "Live apps on App & Play Store" },
   { value: "30%", label: "Page load time reduced" },
 ];
 
 export const whatIDo = [
   {
-    title: "Mobile apps",
-    text: "Native Android and iOS apps in React Native, published to Google Play Store and Apple App Store with real-time push notification workflows.",
+    title: "Cross-Platform Mobile",
+    text: "Native Android and iOS apps in React Native with Redux Toolkit, published to Google Play Store and Apple App Store with push notification workflows.",
     icon: "Smartphone",
   },
   {
-    title: "Real-time systems",
-    text: "Socket.io with automatic reconnection and MQTT device sync, so new orders and device status are never missed.",
+    title: "Real-Time & Device Sync",
+    text: "Socket.io with reconnection handling, MQTT device synchronization for smart lockers, and an Electron desktop agent for automated thermal KOT printing.",
     icon: "Zap",
   },
   {
-    title: "Payments and integrations",
-    text: "Razorpay with UPI intent redirection to GPay and PhonePe, automated verification and a polling fallback for reliable status.",
+    title: "Payments & Checkout",
+    text: "Razorpay integration via REST APIs with UPI intent redirection (GPay, PhonePe), automated verification, and WebSocket + polling status fallback.",
     icon: "CreditCard",
   },
   {
-    title: "Web platforms",
-    text: "React.js and Vue.js apps, micro-frontend architecture, GraphQL with Apollo Client, PWAs and CI/CD on AWS Amplify.",
+    title: "Web Platforms & DevOps",
+    text: "Micro-frontend React.js and Vue.js 3 apps, GraphQL via Apollo Client, Quasar PWAs, Docker containers, and GitHub Actions CI/CD on AWS Amplify.",
     icon: "Layers",
   },
 ];
@@ -58,9 +73,9 @@ export const whatIDo = [
 export const techMarquee = [
   "React Native",
   "TypeScript",
+  "Redux Toolkit",
   "React.js",
   "Vue.js 3",
-  "Redux Toolkit",
   "Socket.io",
   "MQTT",
   "GraphQL",
@@ -96,7 +111,7 @@ export const skillGroups: SkillGroup[] = [
     items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3"],
   },
   {
-    title: "Frameworks and Libraries",
+    title: "Frameworks & Libraries",
     items: ["React.js", "Vue.js 2/3", "Electron", "Quasar Framework", "Tailwind CSS"],
   },
   {
@@ -104,7 +119,7 @@ export const skillGroups: SkillGroup[] = [
     items: ["Redux Toolkit", "Zustand", "Context API", "Vuex", "Pinia"],
   },
   {
-    title: "Real-time and APIs",
+    title: "Real-time & APIs",
     items: [
       "WebSocket (Socket.io)",
       "MQTT",
@@ -120,11 +135,11 @@ export const skillGroups: SkillGroup[] = [
     items: ["Razorpay Payment Gateway", "UPI Intent Redirection (GPay, PhonePe)"],
   },
   {
-    title: "Backend and Data",
+    title: "Backend & Data",
     items: ["Node.js", "MongoDB", "DynamoDB", "Firebase", "AWS Amplify"],
   },
   {
-    title: "DevOps and Architecture",
+    title: "DevOps & Architecture",
     items: ["Micro-Frontend Architecture", "Docker", "CI/CD (GitHub Actions)"],
   },
   {
@@ -151,15 +166,14 @@ export const experience: Experience[] = [
     current: true,
     bullets: [
       "Built and shipped 3 core products (a smart locker booking platform, a User Portal, and an HMI application) as native Android and iOS apps in React Native, published to Google Play Store and Apple App Store with real-time push notification workflows, and as responsive web apps in Vue.js 3.",
-      "Built Wize, a WhatsApp-automated commerce solution: a Meta WhatsApp Business chatbot lists products, and product details open in the browser where users book products, giving an end-to-end booking flow that starts in chat.",
-      "Delivered Wize as 3 portals in React.js: a user browser portal opened from the WhatsApp bot, a seller portal, and a super admin portal.",
-      "Built Underbelly, a separate customer app offered as its own service, with an order flow based on counter location and time slot.",
+      "Developed the Wize Underbelly e-commerce mobile app in React Native with Redux Toolkit, including a cart flow that passes seller ID and seller service ID dynamically from seller details, refreshes the server-calculated order total after every quantity change, and shows a loading state on the Place Order button during the update.",
       "Developed the order booking flow of the User Portal in TypeScript, defining typed models for order and booking data to keep the flow type-safe.",
       "Implemented real-time order handling in the seller admin of a SaaS e-commerce platform using Socket.io, with connection management and automatic reconnection so new-order events are not missed.",
       "Built an Electron-based desktop KOT agent that listens for new-order events and automatically prints KOT and bills on thermal printers, with a manual print option also available to sellers.",
       "Enabled location-based reservations and real-time status monitoring for the smart locker booking platform using MQTT for device synchronization.",
       "Integrated Razorpay Payment Gateway via REST APIs, including UPI intent-based redirection to GPay and PhonePe apps, with automated verification and payment status updates.",
       "Implemented real-time payment status tracking using Socket.io (WebSocket), with a polling mechanism as a fallback for reliable status updates.",
+      "Built a SaaS e-commerce platform in React.js integrated with the Meta WhatsApp Business chatbot, enabling product listing, booking, and end-to-end e-commerce flow directly through chat.",
       "Adopted a micro-frontend architecture for the SaaS e-commerce platform and consumed GraphQL APIs via Apollo Client for product and order data; containerized the frontend with Docker.",
       "Implemented Progressive Web App (PWA) support in Quasar Framework, enabling offline access and cross-platform reach for the web portals.",
       "Set up CI/CD pipelines using GitHub Actions and deployed web applications on AWS Amplify.",
@@ -179,7 +193,7 @@ export const experience: Experience[] = [
   },
   {
     role: "Software Developer Trainee",
-    company: "Serial Experiment Emerging LLP",
+    company: "Serial Experiments Emerging Technologies Pvt. Ltd.",
     location: "Hyderabad",
     period: "Mar 2022 - Aug 2023",
     bullets: [
@@ -200,9 +214,9 @@ export const education = {
 };
 
 export const interests = [
-  { label: "Playing games", emoji: "🎮" },
-  { label: "Writing tech blogs", emoji: "✍️" },
-  { label: "Traveling and exploring new places", emoji: "🌍" },
+  { label: "Playing games", icon: "Gamepad2" },
+  { label: "Writing tech blogs", icon: "PenLine" },
+  { label: "Traveling and exploring new places", icon: "Globe" },
 ];
 
 export type Project = {
@@ -214,103 +228,118 @@ export type Project = {
   category: "work" | "personal";
   featured?: boolean;
   icon: string;
-  accent: string; // tailwind gradient classes
   highlights?: string[];
-  link?: string; // add a live demo URL here to show a "Live demo" button
+  links?: StoreLink[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "wize",
-    title: "Wize",
-    tagline: "WhatsApp-automated commerce platform",
+    slug: "underbelly",
+    title: "Wize Underbelly",
+    tagline: "E-commerce mobile app with dynamic cart & slot ordering",
     description:
-      "A WhatsApp chatbot lists products, and product details open in the browser where users book. Delivered as three connected portals.",
+      "Developed in React Native with Redux Toolkit. Features a dynamic cart flow passing seller and service IDs, server-calculated order total refreshes on quantity updates, and counter/time-slot ordering.",
+    tags: ["React Native", "Redux Toolkit", "Google Play", "Slot Booking"],
+    category: "work",
+    featured: true,
+    icon: "CalendarClock",
+    highlights: [
+      "Dynamic seller & service ID cart flow",
+      "Live server-calculated order total refresh",
+      "Published on Google Play Store",
+    ],
+    links: [
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.pradeeptech.underbelly&hl=en_IN",
+        kind: "playstore",
+      },
+    ],
+  },
+  {
+    slug: "smart-locker",
+    title: "Delibo — Smart Locker Booking",
+    tagline: "Location-based locker reservations with live MQTT sync",
+    description:
+      "Native Android and iOS apps in React Native plus a responsive Vue.js 3 web app. Uses MQTT for real-time locker device synchronization and push notification workflows.",
+    tags: ["React Native", "Vue.js 3", "MQTT", "App Store", "Quasar PWA"],
+    category: "work",
+    featured: true,
+    icon: "Lock",
+    highlights: [
+      "Published on Apple App Store & Play Store",
+      "Real-time MQTT device synchronization",
+      "Push notification booking workflows",
+    ],
+    links: [
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/in/app/delibo/id6756701737",
+        kind: "appstore",
+      },
+    ],
+  },
+  {
+    slug: "wize",
+    title: "Wize Commerce Platform",
+    tagline: "WhatsApp-automated SaaS e-commerce solution",
+    description:
+      "A Meta WhatsApp Business chatbot lists products and opens browser details for booking. Delivered as three connected React.js portals with micro-frontends, GraphQL, and Socket.io.",
     tags: ["React.js", "WhatsApp Business", "Micro-frontend", "GraphQL", "Socket.io", "Docker"],
     category: "work",
     featured: true,
     icon: "MessageCircle",
-    accent: "from-emerald-500 via-teal-500 to-cyan-500",
-    highlights: ["User browser portal", "Seller portal", "Super admin portal"],
-  },
-  {
-    slug: "underbelly",
-    title: "Underbelly",
-    tagline: "Customer app with counter and slot based ordering",
-    description:
-      "A separate customer app offered as its own service. The order flow is built around counter location and time slot.",
-    tags: ["Order flow", "Slot booking", "Location based"],
-    category: "work",
-    featured: true,
-    icon: "CalendarClock",
-    accent: "from-orange-500 via-amber-500 to-yellow-400",
-  },
-  {
-    slug: "smart-locker",
-    title: "Smart Locker Booking",
-    tagline: "Location-based reservations with live device status",
-    description:
-      "Native Android and iOS apps plus a responsive web app. MQTT keeps lockers and bookings in sync in real time, with push notification workflows.",
-    tags: ["React Native", "Vue.js 3", "MQTT", "Push Notifications", "Quasar PWA"],
-    category: "work",
-    featured: true,
-    icon: "Lock",
-    accent: "from-violet-500 via-purple-500 to-fuchsia-500",
+    highlights: ["User browser portal", "Seller admin portal", "Super admin portal"],
   },
   {
     slug: "kot-agent",
     title: "KOT Desktop Agent",
-    tagline: "Orders print themselves",
+    tagline: "Automated thermal KOT & bill printing",
     description:
-      "An Electron agent listens for new-order events and prints KOT and bills on thermal printers automatically. Sellers can also print manually.",
-    tags: ["Electron", "Socket.io", "Thermal printing"],
+      "An Electron desktop agent that listens for Socket.io new-order events and automatically prints KOT and bills on thermal printers, with a manual print option for sellers.",
+    tags: ["Electron", "Socket.io", "Thermal Printing"],
     category: "work",
     icon: "Printer",
-    accent: "from-rose-500 via-pink-500 to-fuchsia-500",
   },
   {
     slug: "payments",
     title: "Real-time Payments",
-    tagline: "Razorpay with UPI intent and a safety net",
+    tagline: "Razorpay with UPI intent & WebSocket fallback",
     description:
-      "UPI intent redirection to GPay and PhonePe, automated verification, and live payment status over Socket.io with a polling fallback.",
-    tags: ["Razorpay", "UPI", "Socket.io", "REST APIs"],
+      "UPI intent redirection to GPay and PhonePe, automated verification via REST APIs, and live payment status tracking over Socket.io with a polling fallback.",
+    tags: ["Razorpay", "UPI Intent", "Socket.io", "REST APIs"],
     category: "work",
     icon: "CreditCard",
-    accent: "from-sky-500 via-blue-500 to-indigo-500",
+  },
+  {
+    slug: "socal",
+    title: "Social Media Application",
+    tagline: "Cross-platform social app with real-time interactions",
+    description:
+      "Built in React Native for Android and iOS with authentication, profile management, post creation, likes, comments, and Firebase push notifications.",
+    tags: ["React Native", "Redux Toolkit", "Firebase", "Node.js", "MongoDB", "REST APIs"],
+    category: "personal",
+    icon: "Users",
   },
   {
     slug: "bhuyia",
     title: "Bhuyia",
-    tagline: "Buy building, home, property",
+    tagline: "Real estate discovery and property management",
     description:
-      "A modern real estate platform for property discovery and management, with an intuitive interface, smooth performance and efficient data handling.",
+      "A modern real estate web platform for property discovery and management, built with an intuitive interface and efficient data handling.",
     tags: ["Vue.js", "Vuetify", "Vuex", "Tailwind CSS", "Node.js"],
     category: "personal",
     icon: "Building2",
-    accent: "from-indigo-500 via-blue-500 to-cyan-500",
-  },
-  {
-    slug: "socal",
-    title: "Socal",
-    tagline: "Social networking app",
-    description:
-      "Share posts with images, like, comment and follow in real time. Built with secure authentication, Firebase push notifications and instant updates.",
-    tags: ["React Native", "Redux Toolkit", "Firebase", "Node.js", "MongoDB", "Express"],
-    category: "personal",
-    icon: "Users",
-    accent: "from-fuchsia-500 via-pink-500 to-rose-500",
   },
   {
     slug: "dinetime",
     title: "DineTime",
     tagline: "Restaurant table booking",
     description:
-      "Reserve dining slots at favorite hotels and restaurants with real-time slot availability and confirmation.",
+      "Reserve dining slots at hotels and restaurants with real-time slot availability and instant booking confirmation.",
     tags: ["React Native", "Redux", "Firebase", "Tailwind CSS"],
     category: "personal",
     icon: "UtensilsCrossed",
-    accent: "from-amber-500 via-orange-500 to-red-500",
   },
 ];
 

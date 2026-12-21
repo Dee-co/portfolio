@@ -20,7 +20,11 @@ export default function ProjectsGrid() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-2">
+      <div
+        role="tablist"
+        aria-label="Filter projects"
+        className="inline-flex flex-wrap gap-1 rounded-full border border-white/80 bg-white/55 p-1 shadow-sm backdrop-blur-xl"
+      >
         {filters.map((f) => (
           <button
             key={f.key}
@@ -28,32 +32,32 @@ export default function ProjectsGrid() {
             aria-selected={active === f.key}
             onClick={() => setActive(f.key)}
             className={clsx(
-              "relative rounded-full px-5 py-2 text-sm font-medium transition-colors",
-              active === f.key ? "text-white" : "text-zinc-400 hover:text-white"
+              "relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+              active === f.key ? "text-white" : "text-zinc-600 hover:text-zinc-950"
             )}
           >
             {active === f.key && (
               <motion.span
                 layoutId="filter-pill"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600"
-                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                className="absolute inset-0 z-0 rounded-full bg-gradient-to-b from-blue-500 to-blue-600 shadow-sm shadow-blue-600/25"
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
               />
             )}
-            <span className="relative">{f.label}</span>
+            <span className="relative z-10">{f.label}</span>
           </button>
         ))}
       </div>
 
-      <motion.div layout className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <motion.div layout className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
-          {list.map((p) => (
+          {list.map((p, i) => (
             <motion.div
               key={p.slug}
               layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.25, delay: i * 0.03 }}
             >
               <ProjectCard project={p} />
             </motion.div>

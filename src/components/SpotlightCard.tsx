@@ -1,15 +1,16 @@
 "use client";
 
 import { useRef } from "react";
+import { motion } from "framer-motion";
 import clsx from "clsx";
 
 type Props = {
   children: React.ReactNode;
   className?: string;
+  hoverLift?: boolean;
 };
 
-// Card with a soft light that follows the cursor.
-export default function SpotlightCard({ children, className }: Props) {
+export default function SpotlightCard({ children, className, hoverLift = true }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   function onMove(e: React.MouseEvent<HTMLDivElement>) {
@@ -21,23 +22,31 @@ export default function SpotlightCard({ children, className }: Props) {
   }
 
   return (
-    <div
+    <motion.div
       ref={ref}
       onMouseMove={onMove}
+      whileHover={hoverLift ? { y: -5, scale: 1.008 } : undefined}
+      transition={{ type: "spring", stiffness: 360, damping: 26 }}
       className={clsx(
-        "group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl transition-colors duration-300 hover:border-violet-400/30",
+        "apple-glass group relative overflow-hidden transition-all duration-300 hover:border-white hover:shadow-[0_18px_44px_-8px_rgba(15,23,42,0.16)]",
         className
       )}
     >
+      {/* Interactive cursor gloss */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(139,92,246,0.16), transparent 45%)",
+            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.78), transparent 48%)",
         }}
       />
+      {/* Diagonal glossy sheen sweep on hover */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+      />
       <div className="relative h-full">{children}</div>
-    </div>
+    </motion.div>
   );
 }

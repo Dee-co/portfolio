@@ -18,7 +18,7 @@ export default function CopyEmail({ email }: { email: string }) {
 
   return (
     <button type="button" onClick={copy} className="btn-ghost" aria-live="polite">
-      {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+      {copied ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
       {copied ? "Copied" : "Copy email"}
     </button>
   );

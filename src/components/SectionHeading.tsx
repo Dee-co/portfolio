@@ -10,9 +10,9 @@ type Props = {
 export default function SectionHeading({ eyebrow, title, text, align = "left" }: Props) {
   return (
     <Reveal className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-300">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{title}</h2>
-      {text && <p className="mt-4 text-zinc-400">{text}</p>}
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0071e3]">{eyebrow}</p>
+      <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-zinc-900 md:text-3xl">{title}</h2>
+      {text && <p className="mt-3 text-base leading-relaxed text-zinc-600">{text}</p>}
     </Reveal>
   );
 }

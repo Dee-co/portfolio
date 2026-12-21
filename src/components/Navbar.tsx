@@ -25,22 +25,27 @@ export default function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+    <motion.header
+      initial={{ y: -20, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+    >
       <nav
         aria-label="Main"
         className={clsx(
-          "relative flex w-full max-w-3xl items-center justify-between rounded-full border px-3 py-2 backdrop-blur-xl transition-all duration-300",
+          "relative flex w-full max-w-4xl items-center justify-between rounded-full border px-3 py-2 backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300",
           scrolled
-            ? "border-white/15 bg-ink-900/80 shadow-lg shadow-black/40"
-            : "border-white/10 bg-white/[0.04]"
+            ? "border-white/85 bg-white/75 shadow-[0_8px_30px_rgba(15,23,42,0.08)]"
+            : "border-white/70 bg-white/55 shadow-[0_4px_20px_rgba(15,23,42,0.04)]"
         )}
       >
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-full pl-1 pr-3 text-sm font-bold tracking-tight"
+          className="flex items-center gap-2.5 rounded-full pl-1 pr-2.5 text-sm font-semibold tracking-tight text-zinc-900"
           aria-label={`${profile.name} home`}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 text-xs text-white">
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-[#0071e3] to-sky-500 font-mono text-xs font-bold text-white shadow-sm">
             {profile.initials}
           </span>
           <span className="hidden sm:inline">{profile.name}</span>
@@ -54,18 +59,18 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   className={clsx(
-                    "relative block rounded-full px-4 py-2 text-sm transition-colors",
-                    active ? "text-white" : "text-zinc-400 hover:text-white"
+                    "relative block rounded-full px-4 py-1.5 text-sm transition-colors",
+                    active ? "font-semibold text-[#0071e3]" : "text-zinc-600 hover:text-zinc-950"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 rounded-full bg-white/10"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 z-0 rounded-full border border-white/90 bg-white/85 shadow-sm"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
                     />
                   )}
-                  <span className="relative">{l.label}</span>
+                  <span className="relative z-10">{l.label}</span>
                 </Link>
               </li>
             );
@@ -75,7 +80,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             href="/#contact"
-            className="hidden rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink-950 transition hover:bg-violet-100 sm:inline-block"
+            className="hidden rounded-full bg-[#0071e3] px-4 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ed] sm:inline-block"
           >
             Contact
           </Link>
@@ -84,9 +89,9 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 md:hidden"
+            className="grid h-8 w-8 place-items-center rounded-full border border-white/80 bg-white/70 text-zinc-800 md:hidden"
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={16} /> : <Menu size={16} />}
           </button>
         </div>
 
@@ -97,9 +102,9 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18 }}
-              className="absolute left-0 right-0 top-[calc(100%+10px)] rounded-3xl border border-white/10 bg-ink-900/95 p-3 shadow-2xl backdrop-blur-xl md:hidden"
+              className="apple-glass absolute left-0 right-0 top-[calc(100%+10px)] p-2.5 shadow-xl md:hidden"
             >
-              <ul className="flex flex-col">
+              <ul className="flex flex-col gap-1">
                 {navLinks.map((l) => {
                   const active = l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
                   return (
@@ -107,8 +112,8 @@ export default function Navbar() {
                       <Link
                         href={l.href}
                         className={clsx(
-                          "block rounded-2xl px-4 py-3 text-base",
-                          active ? "bg-white/10 text-white" : "text-zinc-300"
+                          "block rounded-xl px-3.5 py-2.5 text-sm font-medium",
+                          active ? "bg-white/80 text-[#0071e3]" : "text-zinc-700 hover:bg-white/60"
                         )}
                       >
                         {l.label}
@@ -116,9 +121,9 @@ export default function Navbar() {
                     </li>
                   );
                 })}
-                <li>
-                  <Link href="/#contact" className="btn-primary mt-2 w-full">
-                    Contact me
+                <li className="pt-1">
+                  <Link href="/#contact" className="btn-primary w-full">
+                    Contact
                   </Link>
                 </li>
               </ul>
@@ -126,6 +131,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </nav>
-    </header>
+    </motion.header>
   );
 }

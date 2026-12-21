@@ -1,66 +1,146 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight, Smartphone } from "lucide-react";
 import { profile } from "@/data/portfolio";
 
-const floaters = [
-  { label: "React Native", className: "-left-6 -top-4 animate-float" },
-  { label: "TypeScript", className: "-right-5 top-20 animate-float-slow" },
-  { label: "Socket.io", className: "-left-6 -bottom-5 animate-float-slow" },
-  { label: "MQTT", className: "-right-4 -bottom-4 animate-float" },
+const architectureRows = [
+  { label: "Mobile", value: "React Native · Redux Toolkit" },
+  { label: "Web & Micro-FE", value: "React.js · Vue.js 3 · Quasar" },
+  { label: "Real-Time", value: "Socket.io · MQTT · Electron" },
+  { label: "Payments", value: "Razorpay · UPI Intent · GraphQL" },
 ];
 
+const container = {
+  hidden: { opacity: 0, y: 24, scale: 0.97 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: [0.16, 1, 0.3, 1] as const,
+      staggerChildren: 0.08,
+      delayChildren: 0.18,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, x: -12 },
+  show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const } },
+};
+
 export default function HeroCard() {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 260, damping: 26 });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), { stiffness: 260, damping: 26 });
+
+  function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    const rect = cardRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto w-full max-w-md"
+      ref={cardRef}
+      variants={container}
+      initial="hidden"
+      animate="show"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ perspective: 1000 }}
+      className="mx-auto w-full max-w-md"
     >
-      <div aria-hidden className="absolute -inset-3 rounded-[2rem] sm:-inset-6 bg-gradient-to-br from-violet-600/30 via-fuchsia-600/20 to-amber-500/20 blur-3xl" />
-
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink-900/80 shadow-2xl backdrop-blur-xl">
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-          <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-          <span className="h-3 w-3 rounded-full bg-amber-300/80" />
-          <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-          <span className="ml-3 font-mono text-xs text-zinc-500">developer.ts</span>
+      <motion.div
+        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        className="apple-glass group/hero relative overflow-hidden shadow-[0_24px_56px_-10px_rgba(15,23,42,0.16)]"
+      >
+        {/* Diagonal glossy sheen sweep */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out group-hover/hero:translate-x-full"
+        />
+        {/* Top bar */}
+        <div className="flex items-center justify-between border-b border-white/60 px-5 py-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="relative flex h-2 w-2">
+              <motion.span
+                animate={{ scale: [1, 1.8, 1], opacity: [0.8, 0, 0.8] }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inline-flex h-full w-full rounded-full bg-emerald-500"
+              />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            <span className="font-mono text-xs font-medium text-zinc-700">shipped-in-production</span>
+          </div>
+          <span className="rounded-full border border-white/80 bg-white/70 px-2.5 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
+            v4.0+ yrs
+          </span>
         </div>
 
-        <div className="flex items-center gap-4 px-5 pt-5">
-          <div className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-xl font-bold shadow-lg shadow-violet-900/50">
-            {profile.initials}
-          </div>
-          <div>
-            <p className="text-lg font-bold leading-tight">{profile.name}</p>
-            <p className="text-sm text-zinc-400">{profile.title} at {profile.company}</p>
+        {/* Live Store Releases */}
+        <div className="border-b border-white/60 p-5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Live store releases</p>
+          <div className="mt-3 space-y-2.5">
+            {profile.storeLinks.map((store) => (
+              <motion.a
+                key={store.url}
+                variants={item}
+                whileHover={{ x: 4, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
+                transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                href={store.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between rounded-xl border border-white/80 bg-white/65 px-4 py-3 shadow-sm backdrop-blur-md transition-colors hover:border-white hover:bg-white/90"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-[#0071e3] to-sky-500 text-white shadow-sm">
+                    <Smartphone size={16} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-zinc-900">{store.name}</p>
+                    <p className="font-mono text-[11px] text-zinc-500">{store.platform}</p>
+                  </div>
+                </div>
+                <ArrowUpRight
+                  size={16}
+                  className="text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#0071e3]"
+                />
+              </motion.a>
+            ))}
           </div>
         </div>
 
-        <pre className="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-7">
-          <code>
-            <span className="text-fuchsia-400">const</span> <span className="text-sky-300">developer</span> <span className="text-zinc-500">=</span> {"{"}
-            {"\n"}  <span className="text-zinc-300">role</span>: <span className="text-amber-300">&quot;React Native&quot;</span>,
-            {"\n"}  <span className="text-zinc-300">experience</span>: <span className="text-amber-300">&quot;4+ years&quot;</span>,
-            {"\n"}  <span className="text-zinc-300">stack</span>: [<span className="text-amber-300">&quot;TypeScript&quot;</span>,
-            {"\n"}    <span className="text-amber-300">&quot;Redux Toolkit&quot;</span>, <span className="text-amber-300">&quot;Socket.io&quot;</span>],
-            {"\n"}  <span className="text-zinc-300">shipped</span>: [<span className="text-amber-300">&quot;Play Store&quot;</span>,
-            {"\n"}    <span className="text-amber-300">&quot;App Store&quot;</span>],
-            {"\n"}  <span className="text-zinc-300">shipsFast</span>: <span className="text-emerald-300">true</span>,
-            {"\n"}{"}"};
-          </code>
-        </pre>
-      </div>
-
-      {floaters.map((f) => (
-        <span
-          key={f.label}
-          className={`absolute hidden rounded-full border border-white/15 bg-ink-800/90 px-3.5 py-1.5 text-xs font-medium text-zinc-200 shadow-xl backdrop-blur-md sm:block ${f.className}`}
-        >
-          {f.label}
-        </span>
-      ))}
+        {/* Stack spec */}
+        <div className="p-5">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">Core stack</p>
+          <dl className="mt-3 space-y-2.5">
+            {architectureRows.map((row) => (
+              <motion.div
+                key={row.label}
+                variants={item}
+                className="flex items-baseline justify-between gap-4 text-xs"
+              >
+                <dt className="font-mono text-zinc-500">{row.label}</dt>
+                <dd className="text-right font-medium text-zinc-800">{row.value}</dd>
+              </motion.div>
+            ))}
+          </dl>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }

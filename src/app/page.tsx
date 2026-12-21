@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Download, Mail, MapPin, Phone } from "lucide-react";
 import HeroCard from "@/components/HeroCard";
-import Typewriter from "@/components/Typewriter";
 import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
+import TextReveal from "@/components/TextReveal";
+import CountUp from "@/components/CountUp";
 import SectionHeading from "@/components/SectionHeading";
 import SpotlightCard from "@/components/SpotlightCard";
 import ProjectCard from "@/components/ProjectCard";
@@ -18,70 +19,69 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 pt-36 md:pt-44">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="mx-auto max-w-6xl px-5 pb-16 pt-32 md:pt-40">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <Reveal y={12}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-zinc-300">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
+            <Reveal y={10}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/60 px-3.5 py-1 font-mono text-xs text-zinc-700 shadow-sm backdrop-blur-xl">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {profile.title} at {profile.company}
               </span>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight md:text-6xl lg:text-7xl">
-                Hi, I&apos;m <span className="gradient-text">{profile.firstName}</span>
-                <span className="ml-2 inline-block origin-[70%_70%] animate-[wave_2.4s_ease-in-out_infinite]">👋</span>
-              </h1>
-            </Reveal>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-zinc-900 md:text-6xl">
+              <TextReveal text={profile.name} delay={0.05} />
+            </h1>
 
-            <Reveal delay={0.16}>
-              <p className="mt-5 min-h-[2.25rem] text-2xl font-semibold text-zinc-200 md:text-3xl">
-                <Typewriter words={profile.roles} />
+            <Reveal delay={0.18}>
+              <p className="mt-3 font-mono text-sm font-medium text-[#0071e3] md:text-base">
+                {profile.subtitle}
               </p>
             </Reveal>
 
             <Reveal delay={0.24}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">{profile.summary}</p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 md:text-lg">
+                {profile.summary}
+              </p>
             </Reveal>
 
-            <Reveal delay={0.32}>
+            <Reveal delay={0.3}>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/projects" className="btn-primary">
-                  View my work <ArrowRight size={16} />
+                <Link href="/projects" className="btn-primary group">
+                  View shipped work
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                 </Link>
                 <a href={profile.resumeUrl} download className="btn-ghost">
-                  <Download size={16} /> Download resume
+                  <Download size={16} /> Resume PDF
                 </a>
               </div>
             </Reveal>
 
-            <Reveal delay={0.4}>
-              <div className="mt-8 flex items-center gap-4 text-sm text-zinc-400">
+            <Reveal delay={0.36}>
+              <div className="mt-8 flex flex-wrap items-center gap-4 text-sm text-zinc-600">
                 <a
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0071e3]"
                 >
-                  <GithubIcon className="h-5 w-5" />
+                  <GithubIcon className="h-4 w-4" />
+                  <span>GitHub</span>
                 </a>
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0071e3]"
                 >
-                  <LinkedinIcon className="h-5 w-5" />
+                  <LinkedinIcon className="h-4 w-4" />
+                  <span>LinkedIn</span>
                 </a>
-                <span className="h-4 w-px bg-white/15" />
-                <span className="flex items-center gap-1.5">
-                  <MapPin size={15} /> {profile.location}
+                <span className="h-3.5 w-px bg-zinc-400/40" />
+                <span className="flex items-center gap-1.5 text-zinc-600">
+                  <MapPin size={14} /> {profile.location}
                 </span>
               </div>
             </Reveal>
@@ -90,13 +90,15 @@ export default function HomePage() {
           <HeroCard />
         </div>
 
-        {/* Stats */}
-        <Reveal delay={0.1} className="mt-20">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {/* Metrics with animated count-up */}
+        <Reveal delay={0.14} className="mt-16">
+          <div className="apple-glass grid grid-cols-2 divide-y divide-white/60 overflow-hidden md:grid-cols-4 md:divide-x md:divide-y-0">
             {stats.map((s) => (
-              <div key={s.label} className="glass rounded-3xl p-5 text-center md:p-6">
-                <p className="gradient-text text-4xl font-extrabold tracking-tight">{s.value}</p>
-                <p className="mt-2 text-sm text-zinc-400">{s.label}</p>
+              <div key={s.label} className="px-6 py-5 transition-colors hover:bg-white/45">
+                <p className="font-mono text-2xl font-bold tracking-tight text-[#0071e3] md:text-3xl">
+                  <CountUp value={s.value} />
+                </p>
+                <p className="mt-1 text-xs text-zinc-600">{s.label}</p>
               </div>
             ))}
           </div>
@@ -105,27 +107,25 @@ export default function HomePage() {
 
       <Marquee />
 
-      {/* What I do */}
+      {/* Capabilities */}
       <section className="section-pad">
         <SectionHeading
-          eyebrow="What I do"
-          title={
-            <>
-              Products that feel <span className="gradient-text">fast and dependable</span>
-            </>
-          }
+          eyebrow="Capabilities"
+          title="Mobile apps, real-time systems, and web platforms"
           text={profile.intro}
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
           {whatIDo.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.07} className="h-full">
               <SpotlightCard className="h-full">
-                <div className="p-6">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-violet-600/30 to-fuchsia-600/30 text-violet-200 ring-1 ring-white/10">
-                    <ProjectIcon name={item.icon} className="h-6 w-6" />
+                <div className="flex items-start gap-4 p-6">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/80 bg-white/75 text-[#0071e3] shadow-sm transition-colors group-hover:bg-[#0071e3] group-hover:text-white">
+                    <ProjectIcon name={item.icon} className="h-5 w-5" />
                   </div>
-                  <h3 className="mt-5 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.text}</p>
+                  <div>
+                    <h3 className="text-base font-semibold text-zinc-900">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{item.text}</p>
+                  </div>
                 </div>
               </SpotlightCard>
             </Reveal>
@@ -137,20 +137,17 @@ export default function HomePage() {
       <section id="work" className="section-pad pt-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading
-            eyebrow="Featured work"
-            title={
-              <>
-                Things I&apos;ve <span className="gradient-text">built and shipped</span>
-              </>
-            }
+            eyebrow="Selected work"
+            title="Products built and shipped"
           />
           <Reveal>
-            <Link href="/projects" className="btn-ghost">
-              All projects <ArrowRight size={16} />
+            <Link href="/projects" className="btn-ghost group">
+              All projects
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
             </Link>
           </Reveal>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((p, i) => (
             <Reveal key={p.slug} delay={i * 0.08} className="h-full">
               <ProjectCard project={p} />
@@ -162,34 +159,36 @@ export default function HomePage() {
       {/* Contact */}
       <section id="contact" className="section-pad pt-4">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-violet-600/20 via-ink-900 to-fuchsia-600/20 p-8 text-center md:p-14">
-            <div aria-hidden className="absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-violet-500/30 blur-[100px]" />
-            <div className="relative">
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-violet-300">Contact</p>
-              <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-bold tracking-tight md:text-5xl">
-                Let&apos;s build something <span className="gradient-text">great together</span>
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-                Have a project, a role or just an idea? Send me a message and I will get back to you.
-              </p>
-
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <a href={`mailto:${profile.email}`} className="btn-primary">
-                  <Mail size={16} /> {profile.email}
-                </a>
-                <CopyEmail email={profile.email} />
+          <div className="apple-glass relative overflow-hidden p-8 md:p-12">
+            <div className="grid items-center gap-8 md:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#0071e3]">Contact</p>
+                <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-zinc-900 md:text-3xl">
+                  Open to mobile &amp; frontend engineering roles
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-600 md:text-base">
+                  Looking for a React Native or Frontend engineer who ships to production? Reach out directly by email or phone.
+                </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-zinc-400">
-                <a href={`tel:${profile.phone.replace(/-/g, "")}`} className="flex items-center gap-2 transition-colors hover:text-white">
-                  <Phone size={15} /> {profile.phone}
-                </a>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-white">
-                  <LinkedinIcon className="h-4 w-4" /> LinkedIn
-                </a>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-white">
-                  <GithubIcon className="h-4 w-4" /> GitHub
-                </a>
+              <div className="flex flex-col gap-3 md:items-end">
+                <div className="flex flex-wrap gap-2.5">
+                  <a href={`mailto:${profile.email}`} className="btn-primary">
+                    <Mail size={15} /> {profile.email}
+                  </a>
+                  <CopyEmail email={profile.email} />
+                </div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-600">
+                  <a href={`tel:${profile.phone.replace(/-/g, "")}`} className="flex items-center gap-1.5 transition-colors hover:text-[#0071e3]">
+                    <Phone size={13} /> {profile.phone}
+                  </a>
+                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-[#0071e3]">
+                    <LinkedinIcon className="h-3.5 w-3.5" /> LinkedIn
+                  </a>
+                  <a href={profile.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 transition-colors hover:text-[#0071e3]">
+                    <GithubIcon className="h-3.5 w-3.5" /> GitHub
+                  </a>
+                </div>
               </div>
             </div>
           </div>
