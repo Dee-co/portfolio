@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, Smartphone } from "lucide-react";
 import { profile } from "@/data/portfolio";
@@ -34,13 +34,19 @@ const item = {
 
 export default function HeroCard() {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [canTilt, setCanTilt] = useState(false);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+
+  useEffect(() => {
+    setCanTilt(window.matchMedia("(min-width: 768px) and (pointer: fine)").matches);
+  }, []);
 
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [5, -5]), { stiffness: 260, damping: 26 });
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-6, 6]), { stiffness: 260, damping: 26 });
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
+    if (!canTilt) return;
     const rect = cardRef.current?.getBoundingClientRect();
     if (!rect) return;
     mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
@@ -48,6 +54,7 @@ export default function HeroCard() {
   }
 
   function handleMouseLeave() {
+    if (!canTilt) return;
     mouseX.set(0);
     mouseY.set(0);
   }
@@ -60,17 +67,17 @@ export default function HeroCard() {
       animate="show"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ perspective: 1000 }}
+      style={canTilt ? { perspective: 1000 } : undefined}
       className="mx-auto w-full max-w-md"
     >
       <motion.div
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+        style={canTilt ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
         className="apple-glass group/hero relative overflow-hidden shadow-[0_24px_56px_-10px_rgba(15,23,42,0.16)]"
       >
-        {/* Diagonal glossy sheen sweep */}
+        {/* Diagonal glossy sheen sweep (desktop only) */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out group-hover/hero:translate-x-full"
+          className="pointer-events-none absolute inset-0 hidden -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-1000 ease-out md:block md:group-hover/hero:translate-x-full"
         />
         {/* Top bar */}
         <div className="flex items-center justify-between border-b border-white/60 px-5 py-3.5">
