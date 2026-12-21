@@ -62,9 +62,9 @@ export default function HeroCard() {
   return (
     <motion.div
       ref={cardRef}
-      variants={container}
-      initial="hidden"
-      animate="show"
+      variants={canTilt ? container : undefined}
+      initial={canTilt ? "hidden" : false}
+      animate={canTilt ? "show" : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={canTilt ? { perspective: 1000 } : undefined}
